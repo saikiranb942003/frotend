@@ -1,0 +1,23 @@
+ <!--
+ change text content
+ -->
+ 
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dom example1</title>
+ </head>
+ <body>
+    <p id = "demo" > original text</p> 
+    <button onclick="changeText()">change text</button> 
+
+    <script>
+        function changeText() {
+            document.getElementById("demo").innerText = "text changed"; 
+
+        }
+    </script>
+ </body>
+ </html>

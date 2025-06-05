@@ -1,0 +1,33 @@
+  // DOM (document object model)   
+
+-> dom tree is in-memory , hierarchial representation of an html(or xml) document 
+that browsers build when they load a page 
+-> its how browser understands and exposes every element , attribute and text node 
+so that javascript can inspect and manipulate the page structure 
+-> when a web page is loaded the browser creates a dom of the page 
+-> the html dom is constructed as a tree of objects 
+-> with the object model js gets all the power it needs to create dynamic html 
+-> js can change all the html elements in the page 
+-> JavaScript can create new HTML events in the page 
+-> JavaScript can react to all existing HTML events in the page 
+-> JavaScript can change all the CSS styles in the page 
+-> the dom is a platform and language - neutral interface that allows programs and scripts 
+to dynamically access and update the content, strcture, and style of a document 
+-> it is of 3 parts 
+-> core dom : standard model for all document types 
+-> xml dom : standrard model for xml documents 
+-> html dom : standard model for html documents 
+
+// html dom 
+-> the html dom is a standard object model and programming interface for html 
+-> it defines : 
+-> the html elements as objects 
+-> the properties of all html elements 
+-> the methods to access all html elements 
+-> the events for all html elements 
+
+-> in ease the html dom is a standard for how to get, change, add, or delete html 
+elements 
+
+
+

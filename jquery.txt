@@ -1,0 +1,20 @@
+  // jquery 
+     
+-> jquery is a fast, small and feature rich js library that simplifies html 
+document traversal and manipulation , event handling, animation, and ajax interactions 
+for rapid web development 
+-> the main philosophy of jquery is :     
+write less, do more 
+-> instead of writing any lnes of javascript to manipulate the dom, handle events, or make 
+ajax requests, jquery allows you to do the same with fewer simple lines of code 
+
+// uses of jquery 
+-> jquery is cross-browser 
+-> jquery is a lot more easy to use than raw javascript 
+-> jquery is extensible 
+-> jquery simplifies and has rich ajax support     
+-> jquery has large development community and many plugins 
+-> excellent documentation 
+
+*/
+  

@@ -1,0 +1,23 @@
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dom demo</title> 
+     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script> 
+ </head>
+ <body>
+    <p id = "demo"> original text </p>     
+    <button id="btn">change text</button> 
+    
+    <script>
+        $(document).ready(function() {
+             $("#btn").click(function() {
+            $("#demo").text("text changed"); 
+        });
+    });
+       
+    </script>
+  
+</body>
+ </html>

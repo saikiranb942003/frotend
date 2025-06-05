@@ -1,0 +1,57 @@
+ <!--
+
+ -> in html/css elements are either inline or block-level by default 
+ -> this determines how they behave in layout especially in terms of width, height, spacing and positioning 
+
+ // block level elements 
+ -> always start on a new line 
+ -> take up the full width available by default 
+ -> we can set width, height, margin, and padding 
+ -> stack vertically (one below another) 
+
+ // common block elements 
+ <div>, <p>, <h1>-<h6>, <form>, <section> 
+
+// eg 
+<div style="background-color: lightblue; padding: 10px;">
+  I'm a block-level element.
+</div>
+
+it streches across the entire width of its parent and pushes other elements below 
+
+
+// inline elements 
+-> do not start on a new line 
+-> only take up as much width as necessary (wraps around content) 
+-> cannot set width or height (unless converted to inline-block or block) 
+-> stack horizontally (side-by-side) 
+
+// common inline elements 
+<span>, <a>, <strong>, <em>, <b>, <i>, <label>
+
+
+// eg 
+<span style="background-color: yellow;">I'm inline</span>
+<span style="background-color: pink;">Me also</span>
+
+they appear side-by-side and only occupy the space they need 
+
+// to style an inline element with width/height but keep it inline use : 
+display: inline-block;
+
+// eg 
+<span style="display: inline-block; width: 150px; background: lightgray;">
+  Styled span
+</span>
+
+// real world use cases : 
+-> use <div> for layout sections(header, footer, containers)  
+-> use <span> for styling inline text (like coloring one word in a paragraph)
+-> use display : inline-block for buttons or icons that need spacing and size control 
+
+ 
+ -->
+ 
+ 
+ 
+ 
