@@ -1,0 +1,55 @@
+ // component in react 
+-> in react a component is a reusuable, independent piece of ui 
+-> we can think of it like a function or module that describes how a part of the user interface should appear 
+and bahve 
+-> components help us break down complex uis into smaller , manageable pieces, making code more organised , maintable and reusuable 
+
+eg :
+function Welcome() {
+  return <h1>Hello, React!</h1>;
+}
+
+// this is simple component that renders a heading 
+
+// types of components in react 
+-> react mainly supports two types of components 
+
+1. functional components (modern and preferred) 
+-> a javascript function that returns jsx 
+-> simpler , easier to test and debug 
+-> can use react hooks like usestate, useEffect 
+
+eg : 
+import React, { useState } from 'react';
+
+function Counter() {
+  const [count, setCount] = useState(0);
+
+  return (
+    <div>
+      <p>You clicked {count} times</p>
+      <button onClick={() => setCount(count + 1)}>Click</button>
+    </div>
+  );
+}
+
+2. class components 
+-> es6 class that extends React.Component 
+-> must include a render() method 
+-> can use lifecycle methods like componentDidMount, componentDidUpdate etc 
+
+eg : 
+import React from 'react';
+
+class Welcome extends React.Component {
+  render() {
+    return <h1>Hello, {this.props.name}</h1>;
+  }
+}
+
+// functional components have largely replaced class components because thet are 
+shorter, easier to understand and support hooks 
+
+
+
+

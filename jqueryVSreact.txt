@@ -1,0 +1,28 @@
+ // dom manipulation difference between jquery and react       
+
+// jquery 
+-> DOM : direct manipulation of the real dom 
+-> imperative : we will tell it how to do it 
+-> slower for large updates 
+-> re-rendering : we have to manually update dom 
+-> data binding : manual (we write code to sync ui and data) 
+-> no built in concept of state 
+-> harder to manage large uis 
+
+
+
+// react 
+-> works with a virtual dom 
+-> declarative : we should describe what we want 
+-> it is fast and efficient (batch updates via diffing) 
+-> re-rendering : react updates dom automatically based on state/ props 
+-> data binding : automatic using state and props 
+-> state : state is built-in and reactive 
+-> ui structure : component based architecture 
+
+
+// react is better suited for modern applications escepically when 
+-> ui changes frequently 
+-> state and props are involved 
+-> we want better performance and maintainablity 
+

@@ -1,0 +1,23 @@
+ // virtual dom in react 
+-> the virtual dom (v-dom) is a lightweight copy of the real dom (document object model) that react uses to optimize 
+and speed up ui rendering 
+-> instead of interacting directly with the real dom (which is slow and expensive in terms if performance) react first makes changes in the virtual dom compares it with the 
+previous version (diffing) and then applies only the neccesary updates to the actual dom 
+-> this process is known as reconciliation 
+
+// real dom 
+-> actual strcture of html elements 
+-> performace : slower to update 
+-> updates entire tree or element 
+-> 
+// virtual dom 
+-> javascript object representing the dom 
+-> faster updates due to diffing 
+-> updates only changed nodes 
+
+// why virtual dom is needed 
+-> real dom updates are slow because they involve recalculating styles, lauout 
+re-painting and reflowing the page 
+-> react batches and minimizes updates to the real dom using the virtual dom 
+
+

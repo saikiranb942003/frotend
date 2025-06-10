@@ -1,0 +1,37 @@
+ // react 
+-> react is a javascript library for building user interfaces (ui) , especially for single page 
+applicatiojs where we need fast, interactive, user experiences 
+-> it is developed by facebook and is maintained by facebook and community of developers 
+
+// features of react 
+-> 1. component-based architecture 
+-> everything is a component in react 
+-> components are reusuable, modular pieces of ui (like buttons, headers, forms) 
+
+eg : 
+function Welcome(props) {
+  return <h1>Hello, {props.name}</h1>;
+} 
+
+2. JSX (javascript xml) 
+-> react uses jsx, a syntax extension that looks like html, but is written in javascript 
+-> jsx allows us to write ui in a familar html-like syntax while still using the power of javascript 
+-> eg : const element = <h1>Hello, world!</h1>;
+
+3. virtual dom 
+-> react maintains a virtual dom (a lightweight copy of the real dom) 
+-> when the ui changes react compares the new virtual dom with the previous one and updates 
+only what changed in the real dom 
+-> this leads to better performance 
+
+4. one way data binding 
+
+-> react uses unidirectional (one way ) data flow 
+-> data flows from parent to child components via props 
+-> this makes data flow and debugging easier and more predictable 
+
+
+
+
+
+

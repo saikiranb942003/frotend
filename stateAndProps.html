@@ -1,0 +1,96 @@
+ <!-- 
+ -> in react state and props are the two main ways to manage data and control how 
+components behave and render 
+-> they are essential for building interactive and dynamic applications 
+
+   // state 
+-> state is a built in object in react that is used to store data that can change over time 
+in a component 
+
+// characteristics 
+
+-> maintained within the component 
+-> mutable (can change using setState or useState) 
+-> when state changes the component re-renders 
+
+// used with : 
+-> functional components via useState() hook 
+-> class components via this.state 
+
+ // eg : 
+
+ import React, { useState } from 'react';
+
+function Counter() {
+  const [count, setCount] = useState(0); // count is the state
+
+  return (
+    <div>
+      <p>Count: {count}</p>
+      <button onClick={() => setCount(count + 1)}>Increment</button>
+    </div>
+  );
+}
+
+
+   // props 
+-> props (short for properties) are read only data passed from parent to child 
+components 
+
+// characteristics 
+-> immutable (cannot be changed by child component) 
+-> used to customize components and pass data/ functions 
+-> set via attributes 
+
+// eg : 
+function Greeting(props) {
+  return <h1>Hello, {props.name}!</h1>;
+}
+
+function App() {
+  return <Greeting name="Kiran" />;  // Passing "Kiran" as prop
+}
+
+
+  // diff 
+//state 
+-> def : internal data of a component 
+-> mutability : mutable (via setState/ useState) 
+-> controlled by component itself 
+-> to manage data that can change 
+-> usuage : functional : useState() 
+class : this.state 
+
+// props 
+-> external data passed to a component 
+-> immutable 
+-> controlled by the parent component 
+-> to pass data to child component 
+-> accessed via props.propertyName 
+
+
+
+
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ -->
+ 
+ 
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+ </head>
+ <body>
+    
+ </body>
+ </html>
