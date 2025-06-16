@@ -1,12 +1,11 @@
  // .jsx file extension 
--> .jsx stands for javascript xml, and its file extension used to write react components that incliude 
+-> .jsx stands for javascript xml, and its a file extension used to write react components that incliude 
 jsx syntax 
 
 // jsx 
 -> jsx (javascript xml) is a synatx extemnsion for javascript that allows us to write html like 
 code inside javascript 
--> it is not required to use react but it makes code easier to write and understands building user interfaces 
-
+-> JSX is not required, but it's the standard way to write React UI. 
 eg : 
 const element = <h1>Hello, world!</h1>;
 

@@ -1,4 +1,10 @@
- // component in react 
+ // component in react  
+-> a component is the building block of ui 
+-> a component in react is a reusuable , self-contained block of code 
+-> describes part of user interface (ui) 
+-> handles its own logic structure and styling 
+-> can be reused across the application    
+-> think of a component as a function or class that returns html, (via jsx) 
 -> in react a component is a reusuable, independent piece of ui 
 -> we can think of it like a function or module that describes how a part of the user interface should appear 
 and bahve 
@@ -15,6 +21,7 @@ function Welcome() {
 -> react mainly supports two types of components 
 
 1. functional components (modern and preferred) 
+-> a plain javascript function 
 -> a javascript function that returns jsx 
 -> simpler , easier to test and debug 
 -> can use react hooks like usestate, useEffect 
@@ -50,6 +57,11 @@ class Welcome extends React.Component {
 // functional components have largely replaced class components because thet are 
 shorter, easier to understand and support hooks 
 
+// what does component include 
+-> jsx : renders html like code in javascript 
+-> props : accepts input frpm parent component 
+-> state : manages internal data 
+-> lifecycle : (in class components) hooks for behaviour 
 
 
 

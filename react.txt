@@ -7,6 +7,20 @@ applicatiojs where we need fast, interactive, user experiences
 -> 1. component-based architecture 
 -> everything is a component in react 
 -> components are reusuable, modular pieces of ui (like buttons, headers, forms) 
+-> a react application is made of components  
+-> components are javascript functions or classes that returns html (via jsx) 
+
+
+
+// why use of react 
+-> traditional websites reload the whole page whenever the user interacts (like clicking a link, button) 
+-> this can be slow and inefficient  
+-> react sloves this by building fast, dynamic, uis using reusable components, updating only the parts of the page that change 
+
+
+
+
+
 
 eg : 
 function Welcome(props) {
@@ -17,12 +31,15 @@ function Welcome(props) {
 -> react uses jsx, a syntax extension that looks like html, but is written in javascript 
 -> jsx allows us to write ui in a familar html-like syntax while still using the power of javascript 
 -> eg : const element = <h1>Hello, world!</h1>;
+-> jsx is not required but its the standard way to write react ui 
+
 
 3. virtual dom 
 -> react maintains a virtual dom (a lightweight copy of the real dom) 
 -> when the ui changes react compares the new virtual dom with the previous one and updates 
 only what changed in the real dom 
 -> this leads to better performance 
+-> this makes ui updates fast and efficient 
 
 4. one way data binding 
 
