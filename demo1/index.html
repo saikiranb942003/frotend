@@ -28,7 +28,7 @@
             <input type="text" id="fname" name="fname" > <br><br>
             <label for="lname">Last Name:</label> 
             <input type="text" id="lname" name="lname">  <br><br>
-            <label for="degree">Degree:</label> 
+            <label for="degree">Password:</label> 
             <input type="text" id="degree" name="degree">  <br><br>
            
             <label for="gender">Gender:</label> <br><br>
@@ -55,7 +55,7 @@
              <label for="profile">Upload Profile Image:</label> <br><br>
             <input type="file" id="profile" name="profile" accept="image/*" /> 
             <br><br>
-           <a href="table.html" target="_blank" > <button type="button">Register</button>  </a>
+           <a href="success.html" target="_blank" > <button type="button" onclick="showAlert()">Register</button>  </a>
             <button style="margin-left: 250px; ">Cancel</button>  
             
            
@@ -63,6 +63,17 @@
         </form>
 
     </div>
+    <script>
+        function showAlert() {
+            alert("Registration successfull");
+        } 
+
+        function storeData() {
+            console.log(form.data);
+        } 
+        storeData(); 
+
     
+    </script>
  </body>
  </html>
