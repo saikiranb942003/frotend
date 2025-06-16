@@ -1,0 +1,103 @@
+ 
+// npm (node package manager) 
+-> npm is the default package manager for node.js    
+-> it helps us to install, update, and manage packages (dependencies) for our js or node projects 
+-> // key features 
+-> comes bundled with node.js 
+-> manages node_modules and package.json 
+-> allows installation of : 
+-> packages globally (-g) 
+-> packages locally (per project) 
+
+// eg commands 
+npm install lodash          # Install package locally
+npm install -g nodemon      # Install globally
+npm uninstall lodash        # Remove package
+npm update                  # Update packages
+npm init                    # Create package.json
+npm run start               # Run a script from package.json
+
+// npx (npm package runner) 
+-> npx is a tool to execute packages without insatlling them globally 
+-> think of npx as a temporary runtime for npm packages  
+
+// key features 
+-> installed with npm version 5.2+ 
+-> great for one-time use packages or cli tools 
+-> useful for commands like : 
+-> create-react-app 
+-> eslint 
+-> ts-node 
+
+// eg : npx create-react-app my-app
+
+// uses : 
+-> avoids pollution of global packages 
+-> ensures we are using the latest version 
+-> great for running project scaffolding tools    
+
+// limits 
+-> used for one time or temporary commands 
+-> not used for package management like npm 
+
+// bun (new js toolkit) 
+-> bun is modern js runtime, like node.js 
+-> it includes : 
+-> js/typescript runtime 
+-> built-in package manager (like npm) 
+-> built in bundler 
+-> built in test runner    
+-> built in zig (a low level, fast systems language) making it very fast 
+
+// eg 
+bun init          # Create a new project
+bun install       # Install dependencies (like npm install)
+bun add react     # Add a new package
+bun run dev       # Run a script from package.json
+
+// performance 
+-> extremely fast installs (much faster than npm) 
+-> fast startup time for dev servers 
+-> native support for .ts, .jsx, .tsx without extra tools 
+
+// limits 
+-> still new and evolving 
+-> smaller community than node.js 
+-> some libraries or tools may not yet be fully supported 
+
+// pnpm (performant npm) 
+-> pnpm is a fast, efficient and disk space saving alternative to npm 
+-> uses a content addressable store to manage dependencies   
+
+// different from npm 
+-> when we install a package using npm it : 
+-> duplicates every dependency in every node_modules directory per project 
+-> when we use pnpm it : 
+-> downloads each package only once stores it globally and symbolically links it into our project 
+
+// benefits 
+-> very fast installs (even faster than npm) 
+-> saves tons of disk space 
+-> better handling of monorepos and workspace setup 
+-> ensures strict dependency isolation - avoids issues like phantom dependencies 
+
+// eg  
+pnpm init
+pnpm install lodash
+pnpm add react
+pnpm run dev
+
+
+// when to use what 
+-> craeting quick cli tool - npx 
+-> standard react or node project - npm 
+-> high performance full stack js app - bun 
+-> large scale project - pnpm 
+
+
+
+
+
+
+
+
