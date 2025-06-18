@@ -1,0 +1,68 @@
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration  Form</title> 
+    <style>
+        form {
+            border:1px solid black;
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 400px;
+            margin: auto;
+            background-color: lightblue;
+        } 
+
+        label {
+        font-weight: bold;
+      }
+    </style>
+ </head>
+ <body>
+    <div> 
+       
+        <form> 
+             <h2 style="text-align: center;">Registeration Form</h2>
+            <label for = "fname" >First Name:</label>
+            <input type="text" id="fname" name="fname" > <br><br>
+            <label for="lname">Last Name:</label> 
+            <input type="text" id="lname" name="lname">  <br><br>
+            <label for="degree">Degree:</label> 
+            <input type="text" id="degree" name="degree">  <br><br>
+           
+            <label for="gender">Gender:</label> <br><br>
+            <input type="radio" id="male" value="male" name="gender">
+            <label for="male">Male</label> <br>
+            <input type="radio" id="male" value="female" name="gender">
+            <label for="female">Female</label> <br> 
+            <input type="radio" id="male" value="others" name="gender">
+            <label for="others">Others</label> <br><br> 
+            <label >Languages Known:</label> <br><br>
+            <input type="checkbox" id="english" >
+            <label for="english" >English</label> <br>
+            <input type="checkbox" id="telugu" >
+            <label for="telugu" >Telugu</label> <br> 
+            <input type="checkbox" id="hindi" >
+            <label for="hindi" >Hindi</label> <br><br>
+            <label for="status">Employment status:</label> 
+            <select id="status" name="status">
+                <option value="student">Student</option> 
+                <option value="working">Working</option> 
+                <option value="unemployed">Unemployed</option> 
+            </select> <br><br>   
+
+             <label for="profile">Upload Profile Image:</label> <br><br>
+            <input type="file" id="profile" name="profile" accept="image/*" /> 
+            <br><br>
+           <a href="table.html" target="_blank" > <button type="button">Register</button>  </a>
+            <button style="margin-left: 250px; ">Cancel</button>  
+            
+           
+
+        </form>
+
+    </div>
+    
+ </body>
+ </html>
