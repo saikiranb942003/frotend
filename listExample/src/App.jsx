@@ -4,7 +4,7 @@ import viteLogo from '/vite.svg';
 import './App.css'; 
 
 function App() {
-  const [count, setCount] = useState(0); 
+  
 
   const array1 = ["milk", "water", "juice", "Tea"]; 
   const array2 = ["sai", "hemanth", "madhu", "santhosh", "sekhar", "samiksha"]; 
