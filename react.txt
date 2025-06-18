@@ -45,7 +45,48 @@ only what changed in the real dom
 
 -> react uses unidirectional (one way ) data flow 
 -> data flows from parent to child components via props 
--> this makes data flow and debugging easier and more predictable 
+-> this makes data flow and debugging easier and more predictable  
+
+// <> </> 
+-> is a short syntax for <React.Fragment></React.Fragment> 
+-> to grop multiple jsx elements without adding extra nodes to the dom 
+eg :   
+
+return (
+  <> 
+    <h1> hello </h1> 
+    <p> this is paragraph </p> 
+  </> 
+); 
+
+-> if we dont use <></> react will throw an error like : 
+-> adajacent jsx elements must be wrapped in an enclosing tag 
+-> this ensures we are grouping those two tags without adding unneccessary <div> or <span> 
+wrappers to the dom 
+
+// javascript expression in jsx 
+-> anything inside {} in jsx is javascript code 
+-> we use {} to : 
+-> embed dynamic data 
+-> run javascript logic 
+-> reference variables, functions, arrays 
+// eg : 
+-> print a value <p> {name} </p>  
+-> inside map to return jsx 
+{
+  items.map(item => <p>{item} </p>)
+} 
+
+-> set attributes dynamically 
+<input name={data.id} />      
+
+//  useState 
+-> useState is a react hook that allows functional components to manage state 
+-> data that changes over time and causes ui to re-render 
+
+
+
+
 
 
 
