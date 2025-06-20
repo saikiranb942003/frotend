@@ -1,133 +1,141 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { useState } from 'react';
+import './App.css';
+import UserTable from './UserTable';
 
 function App() {
-  
-   const genderList = [
-    {label:'Male', id:'male'}, 
-    {label:  'Female', id:'female'}, 
-    {label: 'Others', id:'others'}
-    ]; 
-   const languageList = 
-   [
-    {label:'English', id:'english'}, 
-    {label:  'Telugu', id:'telugu'}, 
-    {label: 'Hindi', id:'hindi'}
-    ]; 
-   const statusList = ['Student', 'Working', 'unemployed']; 
-   const labels = [
-    {label:"First Name", id:"fname"},
-    {label:"Last Name", id:"lname"},
-    {label:"Password", id:"password"}              
-   ];  
+  const genderList = [
+    { label: 'Male', id: 'male' },
+    { label: 'Female', id: 'female' },
+    { label: 'Others', id: 'others' }
+  ];
 
-   const [formData, setFormData] = useState ({
-    fname:"",
+  const languageList = [
+    { label: 'English', id: 'english' },
+    { label: 'Telugu', id: 'telugu' },
+    { label: 'Hindi', id: 'hindi' }
+  ];
+
+  const statusList = ['Student', 'Working', 'Unemployed'];
+
+  const labels = [
+    { label: "First Name", id: "fname" },
+    { label: "Last Name", id: "lname" },
+    { label: "Password", id: "password" }
+  ];
+
+  const [formData, setFormData] = useState({
+    fname: "",
     lname: '',
     password: '',
-    gender: '', 
-    status: '', 
+    gender: '',
+    status: '',
     profile: ''
-   });  
+  });
 
-   const handleInputChange = (e) => {
-    setFormData({...formData, [e.target.name]: e.target.value});
-   }; 
+  const [languagesKnown, setLanguagesKnown] = useState([]);
+  const [showTable, setShowTable] = useState(false);
 
-   const handleGenderChange = (e) => {
-    setFormData({...formData, gender: e.target.value});
-   }; 
+  const handleInputChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
 
-   const handleStatusChange = (e) => {
-    setFormData({...formData, status: e.target.value}); 
-   }
+  const handleGenderChange = (e) => {
+    setFormData({ ...formData, gender: e.target.value });
+  };
 
-   
+  const handleStatusChange = (e) => {
+    setFormData({ ...formData, status: e.target.value });
+  };
 
   const handleFileChange = (e) => {
-    setFormData({...formData, profile: e.target.files[0]?.name || ''})
-  }; // ?. is optional chaining operator : it allows us to safely access nested properties of an object without causing an error if a property 
-  // along the chain doesnt exist 
-   
-  
-  
-   const showAlert = () => { 
+    setFormData({ ...formData, profile: e.target.files[0]?.name || '' });
+  };
 
-    const existing = JSON.parse(localStorage.getItem("users")) || []; 
-    
-    const updated = [...existing, formData]; 
-    
-    localStorage.setItem("users", JSON.stringify(updated)); 
+  const handleLanguageChange = (e) => {
+    const value = e.target.id;
+    if (e.target.checked) {
+      setLanguagesKnown([...languagesKnown, value]);
+    } else {
+      setLanguagesKnown(languagesKnown.filter((lang) => lang !== value));
+    }
+  };
 
-    alert('Registration successful'); 
-      
+  const showAlert = () => {
+    const { fname, lname, password, gender, status } = formData;
+
+    const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?#&])[A-Za-z\d@$!%*?#&]{6,}$/;
+
+    if (!fname || !lname || !password || !gender || !status) {
+      alert("Please fill all required fields");
+      return;
+    }
+
+    if (!passwordRegex.test(password)) {
+      alert("Password must contain at least one uppercase letter, one lowercase letter, one number, and one special character.");
+      return;
+    }
+
+    const newFormData = { ...formData, languagesKnown };
+    const existing = JSON.parse(localStorage.getItem("users")) || [];
+    const updated = [...existing, newFormData];
+    localStorage.setItem("users", JSON.stringify(updated));
+
+    alert('Registration successful');
+    setShowTable(true);
   };
 
   return (
     <>
-     <form>
-      <h2>Registration Form</h2> 
-      
-      {
-        labels.map((data) => (
-           
-           <> 
-           <label>{data.label}:</label> 
-           <input type="text" name={data.id} onChange={handleInputChange}></input> <br></br> <br></br>
-           </>
-         
-        ))
-      }
-       
-       <label >Gender:</label> <br></br> 
-      {    
+      {!showTable ? (
+        <form>
+          <h2>Registration Form</h2>
 
-          genderList.map((gender) => (
-            <>
-             <input type="radio" value={gender.id} name="gender" onChange={handleGenderChange}></input>  
-             <label>{gender.label}</label>  <br />   
-            </>
-        ))
-      } 
-      <br></br> 
-        <label >Languages Known:</label>  <br></br>
-        { 
-            languageList.map((language ) => (
-              <>
-                 <input type="checkbox"  id={language.id} ></input> 
-                 <label for={language.id}>{language.label}</label> <br></br>     
-              </>
-            )) 
+          {labels.map((data) => (
+            <div key={data.id}>
+              <label>{data.label}:</label>
+              <input type="text" name={data.id} onChange={handleInputChange} /> <br /><br />
+            </div>
+          ))}
 
-        } 
-         <br></br>
-        <label htmlFor="status">Employment status:</label> 
-        <select id="status" name="status" onChange={handleStatusChange}>  
-          {   statusList.map((data) => ( 
-              
-              <option value={data}>{data}</option> 
-               
-             )) 
-          }
-          </select> <br></br>
-            
-         
-        
-        <label htmlFor="profile">Upload Profile Image:</label> <br></br> <br></br>
-            <input type="file" id="profile" name="profile" accept="image/*" onChange={handleFileChange}/> 
-            <br></br> <br></br>
-           <button type="button" onClick={showAlert}>Register</button> 
-            <button type="button" style={{marginLeft: '250px'}}>Cancel</button>  
-            
-           
+          <label>Gender:</label> <br />
+          {genderList.map((gender) => (
+            <div key={gender.id}>
+              <input type="radio" value={gender.id} name="gender" onChange={handleGenderChange} />
+              <label>{gender.label}</label> <br />
+            </div>
+          ))}
+          <br />
 
+          <label>Languages Known:</label> <br />
+          {languageList.map((language) => (
+            <div key={language.id}>
+              <input type="checkbox" id={language.id} onChange={handleLanguageChange} />
+              <label htmlFor={language.id}>{language.label}</label> <br />
+            </div>
+          ))}
 
+          <br />
+          <label htmlFor="status">Employment Status:</label>
+          <select id="status" name="status" onChange={handleStatusChange}>
+            <option value="">-- Select --</option>
+            {statusList.map((status) => (
+              <option key={status} value={status}>{status}</option> 
+            ))}
+          </select>
+          <br /><br />
 
-     </form>
+          <label htmlFor="profile">Upload Profile Image:</label><br />
+          <input type="file" id="profile" name="profile" accept="image/*" onChange={handleFileChange} />
+          <br /><br />
+
+          <button type="button" onClick={showAlert}>Register</button>
+          <button type="button" style={{ marginLeft: '250px' }}>Cancel</button>
+        </form>
+      ) : (
+        <UserTable />
+      )}
     </>
-  )
+  );
 }
 
 export default App;
