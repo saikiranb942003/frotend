@@ -1,157 +1,73 @@
-// import React from 'react';
-// import { useNavigate } from 'react-router-dom';
-// import { useSelector, useDispatch } from 'react-redux';
-// import { logout } from '../features/authSlice';
-// import AccountCircle from '@mui/icons-material/AccountCircle';
-// import Menu from '@mui/material/Menu';
-// import MenuItem from '@mui/material/MenuItem';
-// import IconButton from '@mui/material/IconButton';
-// import '../components/Navbar.css'; 
-
-
-// const MenuAppBar = () => {
-//   const isAuthenticated = useSelector((state) => state.auth.isAuthenticated);
-//   const dispatch = useDispatch();
-//   const navigate = useNavigate();
-//   const [anchorEl, setAnchorEl] = React.useState(null);
-
-//   const handleMenu = (event) => {
-//     setAnchorEl(event.currentTarget);
-//   };
-
-//   const handleNavigate = (path) => {
-//     navigate(path);
-//     setAnchorEl(null);
-//   };
-
-//   const handleLogout = () => {
-//     dispatch(logout());
-//     navigate('/login');
-//     setAnchorEl(null);
-//   };
-
- 
-//   if (!isAuthenticated) return null;
-
-//   return (
-//     <nav className="navbar">
-//       <div className="navbar-container">
-//         <h1 className="logo">MyApp</h1>
-//         <ul className="nav-links">
-          
-//           <li>
-//             <IconButton
-//               size="large"
-//               edge="end"
-//               color="inherit"
-//               onClick={handleMenu}
-//               style={{ color: '#fff' }}
-//             >
-//               <AccountCircle />
-//             </IconButton>
-//             <Menu
-//               id="account-menu"
-//               anchorEl={anchorEl}
-//               open={Boolean(anchorEl)}
-//               onClose={() => setAnchorEl(null)}
-//               anchorOrigin={{
-//                 vertical: 'bottom',
-//                 horizontal: 'right'
-//               }}
-//               transformOrigin={{
-//                 vertical: 'top',
-//                 horizontal: 'right'
-//               }}
-//             >
-//               <MenuItem onClick={() => handleNavigate('/')}>Home</MenuItem>
-//               <MenuItem onClick={() => handleNavigate('/profile')}>Profile</MenuItem>
-//               <MenuItem onClick={() => handleNavigate('/users')}>Users</MenuItem>
-//               <MenuItem onClick={handleLogout}>Logout</MenuItem>
-//             </Menu>
-//           </li>
-//         </ul>
-//       </div>
-//     </nav>
-//   );
-// };
-
-// export default MenuAppBar;  
-
-import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useState } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { logout } from '../features/authSlice';
+import { useNavigate } from 'react-router-dom';
+import '../styles/Navbar.css';
+
+import AppBar from '@mui/material/AppBar';
+import Box from '@mui/material/Box';
+import Toolbar from '@mui/material/Toolbar';
+import Typography from '@mui/material/Typography';
+import IconButton from '@mui/material/IconButton';
+import MenuIcon from '@mui/icons-material/Menu';
 import AccountCircle from '@mui/icons-material/AccountCircle';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
-import IconButton from '@mui/material/IconButton';
-import '../components/Navbar.css';
 
 const MenuAppBar = () => {
   const isAuthenticated = useSelector((state) => state.auth.isAuthenticated);
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const [anchorEl, setAnchorEl] = React.useState(null);
+
+  const [anchorEl, setAnchorEl] = useState(null);
 
   const handleMenu = (event) => {
     setAnchorEl(event.currentTarget);
   };
-
-  const handleNavigate = (path) => {
-    navigate(path);
+  const handleClose = () => {
     setAnchorEl(null);
   };
 
   const handleLogout = () => {
     dispatch(logout());
     navigate('/login');
-    setAnchorEl(null);
+    handleClose();
   };
+
+  const handleNavigate = (path) => {
+    navigate(path);
+    handleClose();
+  };
+
+  if (!isAuthenticated) return null;
 
   return (
     <nav className="navbar">
       <div className="navbar-container">
-        <h1 className="logo" onClick={() => navigate('/')} style={{ cursor: 'pointer' }}>MyApp</h1>
+        <h1 className="logo">MyApp</h1>
         <ul className="nav-links">
-          {isAuthenticated && (
-            <li>
-              <IconButton
-                size="large"
-                edge="end"
-                color="inherit"
-                onClick={handleMenu}
-                style={{ color: '#fff' }}
-              >
-                <AccountCircle />
-              </IconButton>
-            </li>
-          )}
+          {/* <li><button onClick={() => handleNavigate('/')}>Home</button></li> */}
+          <li>
+            <IconButton onClick={handleMenu} color="inherit">
+              <AccountCircle style={{ color: 'white' }} />
+            </IconButton>
+            <Menu
+              anchorEl={anchorEl}
+              open={Boolean(anchorEl)}
+              onClose={handleClose}
+              anchorOrigin={{ vertical: 'top', horizontal: 'right' }}
+              transformOrigin={{ vertical: 'top', horizontal: 'right' }}
+            > 
+             <MenuItem onClick={() => handleNavigate('/')}>Home</MenuItem>
+              <MenuItem onClick={() => handleNavigate('/profile')}>Profile</MenuItem>
+              <MenuItem onClick={() => handleNavigate('/users')}>Users</MenuItem>
+              <MenuItem onClick={handleLogout}>Logout</MenuItem>
+            </Menu>
+          </li>
         </ul>
       </div>
-
-      {/* Profile dropdown only visible if authenticated */}
-      <Menu
-        id="account-menu"
-        anchorEl={anchorEl}
-        open={Boolean(anchorEl)}
-        onClose={() => setAnchorEl(null)}
-        anchorOrigin={{
-          vertical: 'bottom',
-          horizontal: 'right'
-        }}
-        transformOrigin={{
-          vertical: 'top',
-          horizontal: 'right'
-        }}
-      >
-        <MenuItem onClick={() => handleNavigate('/')}>Home</MenuItem>
-        <MenuItem onClick={() => handleNavigate('/profile')}>Profile</MenuItem>
-        <MenuItem onClick={() => handleNavigate('/users')}>Users</MenuItem>
-        <MenuItem onClick={handleLogout}>Logout</MenuItem>
-      </Menu>
     </nav>
   );
 };
 
 export default MenuAppBar;
-
