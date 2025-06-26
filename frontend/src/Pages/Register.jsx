@@ -5,6 +5,11 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import * as yup from 'yup'; 
 import { basicSchema } from '../schemas/validation';
 import { useNavigate } from 'react-router-dom';  
+import axios from 'axios'; 
+import { toast } from 'react-toastify';
+
+
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 export default function Register() {
   const navigate = useNavigate(); 
@@ -19,24 +24,13 @@ export default function Register() {
     try {
       const { confirmPassword, ...userData } = data;
 
-      const res = await fetch('http://localhost:5000/api/auth/register', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify(userData)
-      });
+      const res = await axios.post(`${API_BASE_URL}/api/auth/register`, userData);
 
-      const result = await res.json();
-      if (res.ok) {
-        alert(result.message);
-        navigate('/login'); 
-      } else {
-        alert(result.error);
-      }
+      toast.success(res.data.message);
+      navigate('/login'); 
     } catch (error) {
       console.error('Error:', error);
-      alert('Registration failed.');
+      toast.error(error.response?.data?.error || 'Registration failed.');
     }
   };
 
@@ -92,7 +86,6 @@ export default function Register() {
         </Button>
       </form>
 
-      
       <Typography sx={{ marginTop: 2 }}>
         Already registered?{' '}
         <Button variant="text" onClick={() => navigate('/login')}>

@@ -46,7 +46,7 @@ const MenuAppBar = () => {
       <div className="navbar-container">
         <h1 className="logo">MyApp</h1>
         <ul className="nav-links">
-          {/* <li><button onClick={() => handleNavigate('/')}>Home</button></li> */}
+         
           <li>
             <IconButton onClick={handleMenu} color="inherit">
               <AccountCircle style={{ color: 'white' }} />

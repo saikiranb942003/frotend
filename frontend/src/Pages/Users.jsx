@@ -25,13 +25,13 @@ const Users = () => {
     fetchUsers();
   }, []);
 
-  // 2. Filter users based on search term
+  
   const filteredUsers = users.filter((user) =>
     user.username.toLowerCase().includes(searchTerm.toLowerCase()) ||
     user.email.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
-  // 3. Slice for pagination (after filtering)
+  
   const paginatedUsers = filteredUsers.slice(
     page * rowsPerPage,
     page * rowsPerPage + rowsPerPage
@@ -50,7 +50,7 @@ const Users = () => {
         All Registered Users
       </Typography>
 
-      {/* 4. Search Input */}
+     
       <TextField
         label="Search by username or email"
         variant="outlined"
@@ -59,7 +59,7 @@ const Users = () => {
         value={searchTerm}
         onChange={(e) => {
           setSearchTerm(e.target.value);
-          setPage(0); // Reset to first page when searching
+          setPage(0); 
         }}
       />
 
@@ -86,7 +86,7 @@ const Users = () => {
 
       <TablePagination
         component="div"
-        count={filteredUsers.length} // count from filtered results
+        count={filteredUsers.length} 
         page={page}
         onPageChange={handleChangePage}
         rowsPerPage={rowsPerPage}

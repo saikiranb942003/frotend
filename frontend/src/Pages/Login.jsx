@@ -1,14 +1,20 @@
 import React, { useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { login } from '../features/authSlice';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom'; 
+import { toast } from 'react-toastify';
+
 import {
   Box,
   TextField,
   Button,
   Typography,
-  Paper
-} from '@mui/material';
+  
+} from '@mui/material'; 
+import axios from 'axios';
+
+
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 function Login() {
   const dispatch = useDispatch();
@@ -19,23 +25,22 @@ function Login() {
   const handleLogin = async (e) => {
     e.preventDefault();
     try {
-      const res = await fetch('http://localhost:5000/api/auth/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password }),
+      const res = await axios.post(`${API_BASE_URL}/api/auth/login`, {
+        email,
+        password
       });
 
-      const result = await res.json();
-      if (res.ok) {
-        localStorage.setItem('token', result.token);
-        dispatch(login());
-        navigate('/');
+      localStorage.setItem('token', res.data.token);
+      dispatch(login()); 
+      toast.success(res.data.message);
+      navigate('/');
+    } catch (error) {
+      console.error('Login error:', error);
+      if (error.response) {
+        toast.error(error.response.data.error || 'Invalid credentials');
       } else {
-        alert(result.error);
+        toast.error('Login failed');
       }
-    } catch (err) {
-      console.error(err);
-      alert('Login failed.');
     }
   };
 
