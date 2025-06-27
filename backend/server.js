@@ -16,11 +16,6 @@ app.use(express.json());
 
 app.use('/api/auth', authRoutes); 
 
-
-
-
-
-// Sync DB and start server
 sequelize.sync().then(() => {
   console.log('Database connected');
   app.listen(PORT, () => {

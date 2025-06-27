@@ -1,4 +1,3 @@
-
 import React from 'react';
 import useFetchUsers from '../hooks/useFetchUsers';
 import UserTable from '../components/UserTable/UserTable';
