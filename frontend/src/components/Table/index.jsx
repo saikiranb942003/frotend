@@ -1,8 +1,8 @@
 import React from 'react';
 import { Paper, Typography, TableContainer } from '@mui/material';
-import SearchBar from './SearchBar';
+import SearchBar from './components/SearchBar';
 import UserTableBody from './UserTableBody';
-import UserPagination from './UserPagination';
+import UserPagination from './components/UserPagination';
 
 const UserTable = ({
   searchTerm,
@@ -12,7 +12,8 @@ const UserTable = ({
   rowsPerPage,
   setRowsPerPage,
   filteredUsers,
-  paginatedUsers
+  paginatedUsers, 
+  refreshUsers
 }) => {
   return (
     <TableContainer component={Paper} sx={{ maxWidth: 800, margin: '80px auto', padding: 2 }}>
@@ -21,7 +22,7 @@ const UserTable = ({
       </Typography>
 
       <SearchBar searchTerm={searchTerm} setSearchTerm={setSearchTerm} setPage={setPage} />
-      <UserTableBody users={paginatedUsers} />
+      <UserTableBody users={paginatedUsers} refreshUsers={refreshUsers} />
       <UserPagination
         page={page}
         setPage={setPage}

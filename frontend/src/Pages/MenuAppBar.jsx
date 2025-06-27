@@ -6,12 +6,14 @@ import '../styles/Navbar.css';
 import IconButton from '@mui/material/IconButton';
 import AccountCircle from '@mui/icons-material/AccountCircle';
 import Menu from '@mui/material/Menu';
-import MenuItem from '@mui/material/MenuItem';
+import MenuItem from '@mui/material/MenuItem'; 
+import {useTranslation} from 'react-i18next'; 
 
 const MenuAppBar = () => {
   const isAuthenticated = useSelector((state) => state.auth.isAuthenticated);
   const dispatch = useDispatch();
-  const navigate = useNavigate();
+  const navigate = useNavigate(); 
+   const {t, i18n } = useTranslation(); 
 
   const [anchorEl, setAnchorEl] = useState(null);
 
@@ -52,10 +54,10 @@ const MenuAppBar = () => {
               anchorOrigin={{ vertical: 'top', horizontal: 'right' }}
               transformOrigin={{ vertical: 'top', horizontal: 'right' }}
             > 
-             <MenuItem onClick={() => handleNavigate('/')}>Home</MenuItem>
-              <MenuItem onClick={() => handleNavigate('/profile')}>Profile</MenuItem>
-              <MenuItem onClick={() => handleNavigate('/users')}>Users</MenuItem>
-              <MenuItem onClick={handleLogout}>Logout</MenuItem>
+             <MenuItem onClick={() => handleNavigate('/')}>{t('home')}</MenuItem>
+              <MenuItem onClick={() => handleNavigate('/profile')}>{t('profile')}</MenuItem>
+              <MenuItem onClick={() => handleNavigate('/users')}>{t('users')}</MenuItem>
+              <MenuItem onClick={handleLogout}>{t('logout')}</MenuItem>
             </Menu>
           </li>
         </ul>

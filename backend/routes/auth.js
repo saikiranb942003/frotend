@@ -45,6 +45,45 @@ router.get('/users', async (req, res) => {
     console.error('Error fetching users:', err);
     res.status(500).json({ error: 'Server error while fetching users' });
   }
+}); 
+
+router.delete('/users/:id', async (req, res) => {
+  const userId = req.params.id;
+  try {
+    const user = await User.findByPk(userId);
+    if (!user) {
+      return res.status(404).json({ error: 'User not found' });
+    }
+    await user.destroy();
+    res.json({ message: 'User deleted successfully' });
+  } catch (err) {
+    console.error('Delete error:', err);
+    res.status(500).json({ error: 'Server error' });
+  }
+});  
+
+router.put('/users/:id', async (req, res) => {
+  const userId = req.params.id;
+  const { username, email } = req.body;
+
+  try {
+    const user = await User.findByPk(userId);
+    if (!user) {
+      return res.status(404).json({ error: 'User not found' });
+    }
+
+    user.username = username || user.username;
+    user.email = email || user.email;
+    await user.save();
+
+    res.json({ message: 'User updated successfully', user });
+  } catch (err) {
+    console.error('Update error:', err);
+    res.status(500).json({ error: 'Server error' });
+  }
 });
+
+
+
 
 module.exports = router;

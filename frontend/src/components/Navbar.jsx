@@ -2,9 +2,12 @@ import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useSelector, useDispatch } from 'react-redux';
 import { logout } from '../slices/authSlice';
-import '../styles/Navbar.css';
+import '../styles/Navbar.css'; 
+import { useTranslation } from 'react-i18next';
 
-const Navbar = () => {
+const Navbar = () => { 
+  const {t, i18n } = useTranslation(); 
+
   const isAuthenticated = useSelector((state) => state.auth.isAuthenticated);
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -12,6 +15,10 @@ const Navbar = () => {
   const handleLogout = () => {
     dispatch(logout());
     navigate('/login');
+  }; 
+
+  const changeLanguage = (lang) => {
+    i18n.changeLanguage(lang); 
   };
 
   return (
@@ -19,13 +26,15 @@ const Navbar = () => {
       <div className="navbar-container">
         <h1 className="logo">MyApp</h1>
         <ul className="nav-links">
-          <li><Link to="/">Home</Link></li> 
+          <li><Link to="/">{t('home')}</Link></li> 
         
-          {!isAuthenticated && <li><Link to="/register">Register</Link></li>}
-          {!isAuthenticated && <li><Link to="/login">Login</Link></li>}
-          {isAuthenticated && <li><Link to="/profile">Profile</Link></li>}
-          {isAuthenticated && <li><button onClick={handleLogout} className="logout-btn">Logout</button></li>}
+          {!isAuthenticated && <li><Link to="/register">{t('register')}</Link></li>}
+          {!isAuthenticated && <li><Link to="/login">{t('login')}</Link></li>}
+          {isAuthenticated && <li><Link to="/profile">{t('profile')}</Link></li>}
+          {isAuthenticated && <li><button onClick={handleLogout} className="logout-btn">{t('logout')}</button></li>}
         </ul>
+      
+      
       </div>
     </nav>
   );

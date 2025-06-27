@@ -1,5 +1,4 @@
-// src/hooks/useFetchUsers.js
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import axios from 'axios';
 import { toast } from 'react-toastify';
 
@@ -11,19 +10,20 @@ export default function useFetchUsers() {
   const [page, setPage] = useState(0);
   const [rowsPerPage, setRowsPerPage] = useState(5);
 
-  useEffect(() => {
-    const fetchUsers = async () => {
-      try {
-        const response = await axios.get(`${API_BASE_URL}/api/auth/users`);
-        setUsers(response.data);
-      } catch (error) {
-        toast.error('Failed to fetch users');
-        console.error(error);
-      }
-    };
-
-    fetchUsers();
+  
+  const fetchUsers = useCallback(async () => {
+    try {
+      const response = await axios.get(`${API_BASE_URL}/api/auth/users`);
+      setUsers(response.data);
+    } catch (error) {
+      toast.error('Failed to fetch users');
+      console.error(error);
+    }
   }, []);
+
+  useEffect(() => {
+    fetchUsers();
+  }, [fetchUsers]);
 
   const filteredUsers = users.filter((user) =>
     user.username.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -37,6 +37,7 @@ export default function useFetchUsers() {
 
   return {
     users,
+    fetchUsers, 
     searchTerm,
     setSearchTerm,
     page,
