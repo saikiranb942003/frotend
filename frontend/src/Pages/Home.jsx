@@ -7,7 +7,7 @@ const Home = () => {
   return (
    
     <div style={{ paddingTop: '80px' }}>
-     <h1>Your in Home Page</h1>
+     <h1>You are in Home Page</h1>
     </div>
   );
 };

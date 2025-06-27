@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useDispatch } from 'react-redux';
-import { login } from '../features/authSlice';
+import { login } from '../slices/authSlice';
 import { useNavigate } from 'react-router-dom'; 
 import { toast } from 'react-toastify';
 

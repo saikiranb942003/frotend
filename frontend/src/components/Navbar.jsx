@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useSelector, useDispatch } from 'react-redux';
-import { logout } from '../features/authSlice';
+import { logout } from '../slices/authSlice';
 import '../styles/Navbar.css';
 
 const Navbar = () => {
