@@ -1,6 +1,6 @@
 import React from 'react';
 import useFetchUsers from '../hooks/useFetchUsers';
-import UserTable from '../components/Table';
+import UserTable from '../../../components/Table';
 
 const Users = () => {
   const { 

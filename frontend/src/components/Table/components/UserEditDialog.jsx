@@ -3,7 +3,7 @@ import {
   Dialog, DialogTitle, DialogContent, DialogActions,
   TextField, Button
 } from '@mui/material';
-import { handleUpdate } from '../../services/user.service';
+import { handleUpdate } from '@/network/services/user.service';
 
 const UserEditDialog = ({ open, handleClose, userData, onUserUpdated }) => {
   const [formData, setFormData] = useState({

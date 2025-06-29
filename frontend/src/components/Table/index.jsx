@@ -1,7 +1,7 @@
 import React from 'react';
 import { Paper, Typography, TableContainer } from '@mui/material';
 import SearchBar from './components/SearchBar';
-import UserTableBody from './UserTableBody';
+import UserTableBody from './components/UserTableBody';
 import UserPagination from './components/UserPagination';
 
 const UserTable = ({

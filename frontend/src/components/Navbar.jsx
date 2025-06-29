@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useSelector, useDispatch } from 'react-redux';
-import { logout } from '../slices/authSlice';
+import { logout } from '../Pages/auth/redux/slices/authSlice';
 import '../styles/Navbar.css'; 
 import { useTranslation } from 'react-i18next';
 
@@ -24,10 +24,10 @@ const Navbar = () => {
   return (
     <nav className="navbar">
       <div className="navbar-container">
-        <h1 className="logo">MyApp</h1>
+        <h1 className="logo">{t('MyApp')}</h1>
+
         <ul className="nav-links">
           <li><Link to="/">{t('home')}</Link></li> 
-        
           {!isAuthenticated && <li><Link to="/register">{t('register')}</Link></li>}
           {!isAuthenticated && <li><Link to="/login">{t('login')}</Link></li>}
           {isAuthenticated && <li><Link to="/profile">{t('profile')}</Link></li>}

@@ -1,16 +1,16 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { Provider, useSelector } from 'react-redux';
-import { store } from './app/store';
+import { store } from './Pages/auth/redux/app/store';
 
 import Home from './Pages/Home';
-import Register from './Pages/Register';
-import Login from './Pages/Login';
-import Profile from './Pages/Profile';
-import Users from './Pages/Users';
+import Register from './Pages/auth/screens/Register';
+import Login from './Pages/auth/screens/Login';
+import Profile from './Pages/user/screens/Profile';
+import Users from './Pages/user/screens/Users';
 
 import Navbar from './components/Navbar';
-import MenuAppBar from './Pages/MenuAppBar';
+import MenuAppBar from './Pages/user';
 import PrivateRoute from './routes/PrivateRoute';
 
 const AppContent = () => {

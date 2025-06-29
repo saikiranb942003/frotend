@@ -1,52 +1,23 @@
-import React, { useState } from 'react';
-import { useDispatch } from 'react-redux';
-import { login } from '../slices/authSlice';
-import { useNavigate } from 'react-router-dom'; 
-import { toast } from 'react-toastify';
-
+import React from 'react';
 import {
   Box,
   TextField,
   Button,
-  Typography,
-  
-} from '@mui/material'; 
-import axios from 'axios';
-
-
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
+  Typography
+} from '@mui/material';
+import { useLoginHook } from '../hooks/useLoginHook';
 
 function Login() {
-  const dispatch = useDispatch();
-  const navigate = useNavigate();
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-
-  const handleLogin = async (e) => {
-    e.preventDefault();
-    try {
-      const res = await axios.post(`${API_BASE_URL}/api/auth/login`, {
-        email,
-        password
-      });
-
-      localStorage.setItem('token', res.data.token);
-      dispatch(login()); 
-      toast.success(res.data.message);
-      navigate('/');
-    } catch (error) {
-      console.error('Login error:', error);
-      if (error.response) {
-        toast.error(error.response.data.error || 'Invalid credentials');
-      } else {
-        toast.error('Login failed');
-      }
-    }
-  };
+  const {
+    email,
+    password,
+    setEmail,
+    setPassword,
+    handleLogin,
+  } = useLoginHook();
 
   return (
     <Box
-      
       component="section"
       sx={{ width: '500px', textAlign: 'center', margin: '80px auto' }}
     >
@@ -84,7 +55,6 @@ function Login() {
         </Button>
       </form>
 
-      
       <Typography sx={{ marginTop: 2 }}>
         Not registered?{' '}
         <Button variant="text" onClick={() => navigate('/register')}>

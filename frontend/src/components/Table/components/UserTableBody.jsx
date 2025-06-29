@@ -2,9 +2,10 @@ import React, { useState } from 'react';
 import {
   Table, TableHead, TableBody, TableRow, TableCell
 } from '@mui/material';
-import { handleDelete } from '../services/user.service';
-import UserEditDialog from './components/UserEditDialog';
-import Button from '../BasicButton'; 
+import { handleDelete } from "@/network/services/user.service";
+
+import UserEditDialog from './UserEditDialog';
+import Button from '../../BasicButton'; 
 
 const UserTableBody = ({ users, refreshUsers }) => {
   const [selectedUser, setSelectedUser] = useState(null);

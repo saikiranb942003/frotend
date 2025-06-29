@@ -17,7 +17,7 @@ const Home = () => {
       <p>{t('username')}:Kiran</p> 
       <p>{t('email')}: kiran@example.com</p>
     
-     <h1>{t('You')} are in Home Page</h1>
+     <h1>{t('You are in Home Page')}</h1>
     </div>
   );
 };
