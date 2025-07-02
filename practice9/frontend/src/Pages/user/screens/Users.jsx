@@ -3,31 +3,25 @@ import useFetchUsers from '../hooks/useFetchUsers';
 import UserTable from '../../../components/Table';
 
 const Users = () => {
-  const { 
+  const {
     fetchUsers,
     searchTerm,
     setSearchTerm,
-    page,
-    setPage,
-    rowsPerPage,
-    setRowsPerPage,
     filteredUsers,
-    paginatedUsers
-  } = useFetchUsers(); 
-
-  
+    visibleUsers,
+    loadMoreUsers,
+    hasMore,
+  } = useFetchUsers();
 
   return (
     <UserTable
       searchTerm={searchTerm}
       setSearchTerm={setSearchTerm}
-      page={page}
-      setPage={setPage}
-      rowsPerPage={rowsPerPage}
-      setRowsPerPage={setRowsPerPage}
       filteredUsers={filteredUsers}
-      paginatedUsers={paginatedUsers} 
+      visibleUsers={visibleUsers}
       refreshUsers={fetchUsers}
+      loadMoreUsers={loadMoreUsers}
+      hasMore={hasMore}
     />
   );
 };
