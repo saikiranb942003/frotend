@@ -1,7 +1,7 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { Provider, useSelector } from 'react-redux';
-import { store } from './Pages/auth/redux/app/store';
+import { store } from './redux/app/store';
 
 import Home from './Pages/Home';
 import Register from './Pages/auth/screens/Register';

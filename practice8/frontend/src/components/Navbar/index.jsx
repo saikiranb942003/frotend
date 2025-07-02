@@ -1,8 +1,8 @@
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useSelector, useDispatch } from 'react-redux';
-import { logout } from '../Pages/auth/redux/slices/authSlice';
-import '../styles/Navbar.css'; 
+import { logout } from '@/Pages/auth/slices/authSlice';
+import './styles/Navbar.css'; 
 import { useTranslation } from 'react-i18next';
 
 const Navbar = () => { 

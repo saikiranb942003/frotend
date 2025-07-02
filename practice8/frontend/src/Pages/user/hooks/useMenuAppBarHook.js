@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
-import { logout } from '@/Pages/auth/redux/slices/authSlice';
+import { logout } from '@/Pages/auth/slices/authSlice';
 import { useNavigate } from 'react-router-dom';
 
 export const useMenuAppBarHook = () => {

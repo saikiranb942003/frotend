@@ -1,5 +1,5 @@
 import React from 'react';
-import '@/styles/Navbar.css';
+import './styles/menuAppBar.css';
 import IconButton from '@mui/material/IconButton';
 import AccountCircle from '@mui/icons-material/AccountCircle';
 import Menu from '@mui/material/Menu';
