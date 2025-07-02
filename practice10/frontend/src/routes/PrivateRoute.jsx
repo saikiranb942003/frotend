@@ -10,7 +10,7 @@ const PrivateRoute = () => {
     return isAuthenticated ? <Outlet />: <Navigate to='/login' />;
 }; 
 
-export default PrivateRoute
+export default PrivateRoute;
 
 
 

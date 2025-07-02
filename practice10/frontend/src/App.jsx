@@ -7,8 +7,10 @@ import Home from './Pages/Home';
 import Register from './Pages/auth/screens/Register';
 import Login from './Pages/auth/screens/Login';
 import Profile from './Pages/user/screens/Profile';
-import Users from './Pages/user/screens/Users';
-
+import Users1 from './Pages/user/screens/user-screens/Users1';
+import Users2 from './Pages/user/screens/user-screens/Users2'; 
+import Users3 from './Pages/user/screens/user-screens/Users3'; 
+import Users4 from './Pages/user/screens/user-screens/Users4';
 import Navbar from './components/Navbar';
 import MenuAppBar from './Pages/user';
 import PrivateRoute from './routes/PrivateRoute';
@@ -28,7 +30,11 @@ const AppContent = () => {
           
          <Route element={<PrivateRoute /> }>
          <Route path="/profile" element={<Profile />} />
-         <Route path="/users" element={<Users /> }/>
+         <Route path="/users1" element={<Users1 /> }/> 
+         <Route path="/users2" element={<Users2 /> }/>  
+         <Route path="/users3" element={<Users3 /> }/> 
+         <Route path="/users4" element={<Users4 /> }/>
+
          </Route>
         </Routes>
       </div>

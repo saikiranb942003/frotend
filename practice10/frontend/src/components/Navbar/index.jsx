@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useSelector, useDispatch } from 'react-redux';
-import { logout } from '@/Pages/auth/slices/authSlice';
+import { logout } from '@/redux/auth/auth.slice';
 import './styles/Navbar.css'; 
 import { useTranslation } from 'react-i18next';
 

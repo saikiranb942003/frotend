@@ -3,7 +3,7 @@ import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { toast } from 'react-toastify';
-import { login } from '../slices/authSlice';
+import { login } from '@/redux/auth/auth.slice';
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 

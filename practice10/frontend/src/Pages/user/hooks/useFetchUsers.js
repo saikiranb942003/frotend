@@ -8,6 +8,9 @@ export default function useFetchUsers() {
   const [users, setUsers] = useState([]);
   const [searchTerm, setSearchTerm] = useState('');
   const [visibleCount, setVisibleCount] = useState(10); 
+   
+  const [page, setPage] = useState(0);
+  const [rowsPerPage, setRowsPerPage] = useState(5); 
 
   const fetchUsers = useCallback(async () => {
     try {
@@ -17,7 +20,9 @@ export default function useFetchUsers() {
       toast.error('Failed to fetch users');
       console.error(error);
     }
-  }, []);
+  }, []); 
+
+  
 
   useEffect(() => {
     fetchUsers();
@@ -32,7 +37,12 @@ export default function useFetchUsers() {
 
   const loadMoreUsers = () => {
     setVisibleCount((prev) => prev + 10);
-  };
+  }; 
+
+  const paginatedUsers = filteredUsers.slice(
+    page * rowsPerPage,
+    page * rowsPerPage + rowsPerPage
+  );
 
   const hasMore = visibleUsers.length < filteredUsers.length;
 
@@ -43,7 +53,12 @@ export default function useFetchUsers() {
     setSearchTerm,
     filteredUsers,
     visibleUsers,
-    loadMoreUsers,
+    loadMoreUsers, 
+    page,
+    setPage,
+    rowsPerPage,
+    setRowsPerPage,
+    paginatedUsers,
     hasMore,
   };
 }

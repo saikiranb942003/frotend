@@ -39,7 +39,10 @@ const MenuAppBar = () => {
             >
               <MenuItem onClick={() => handleNavigate('/')}>{t('home')}</MenuItem>
               <MenuItem onClick={() => handleNavigate('/profile')}>{t('profile')}</MenuItem>
-              <MenuItem onClick={() => handleNavigate('/users')}>{t('users')}</MenuItem>
+              <MenuItem onClick={() => handleNavigate('/users1')}>{t('users1')}</MenuItem> 
+              <MenuItem onClick={() => handleNavigate('/users2')}>{t('users2')}</MenuItem> 
+              <MenuItem onClick={() => handleNavigate('/users3')}>{t('users3')}</MenuItem> 
+              <MenuItem onClick={() => handleNavigate('/users4')}>{t('users4')}</MenuItem>
               <MenuItem onClick={handleLogout}>{t('logout')}</MenuItem>
             </Menu>
           </li>
