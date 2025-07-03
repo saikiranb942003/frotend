@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import useFetchUsers from '../../hooks/useFetchUsers';
 import SearchBar from '@/components/Table/components/SearchBar';
-import UserTableBody from '@/components/Table/components/UserTableBody';
+import DragUserTableBody from '@/components/Table/components/DragUserTableBody';
 import { Button, Box, Paper, TableContainer, Typography } from '@mui/material';
 
 const Users3 = () => {
@@ -21,9 +21,10 @@ const Users3 = () => {
 
   return (
     <TableContainer component={Paper} sx={{ maxWidth: 800, m: '80px auto', p: 2 }}>
-      <Typography variant="h5" align="center" mb={2}>All Users </Typography>
+      <Typography variant="h5" align="center" mb={2}>Users </Typography>
       <SearchBar searchTerm={searchTerm} setSearchTerm={setSearchTerm} />
-      <UserTableBody users={visibleUsers} refreshUsers={fetchUsers} mode="pagination" />
+
+      <DragUserTableBody users={visibleUsers} refreshUsers={fetchUsers} />
 
       {hasMore && (
         <Box textAlign="center" mt={2}>

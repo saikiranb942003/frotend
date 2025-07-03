@@ -2,7 +2,7 @@ import React from 'react';
 import useFetchUsers from '../../hooks/useFetchUsers';
 import SearchBar from '@/components/Table/components/SearchBar';
 import UserTableBody from '@/components/Table/components/UserTableBody';
-import UserPagination from '@/components/Table/components/UserPagination';
+import UserPagination from '@/components/common/pagination/UserPagination';
 import { Paper, TableContainer, Typography } from '@mui/material';
 
 const Users2 = () => {

@@ -63,7 +63,7 @@ const UserTableBody = ({ users, refreshUsers, loadMoreUsers, hasMore, mode }) =>
     {content}
   </InfiniteScroll>
 ) : (
-  <div>{content}</div> // Wrap with div to render properly
+  <div>{content}</div> 
 )}
 
 

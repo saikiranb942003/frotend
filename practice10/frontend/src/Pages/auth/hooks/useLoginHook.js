@@ -1,11 +1,8 @@
 import { useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
-import axios from 'axios';
+import { loginThunk } from '@/redux/auth/auth.thunk'; 
 import { toast } from 'react-toastify';
-import { login } from '@/redux/auth/auth.slice';
-
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 export const useLoginHook = () => {
   const dispatch = useDispatch();
@@ -17,22 +14,11 @@ export const useLoginHook = () => {
   const handleLogin = async (e) => {
     e.preventDefault();
     try {
-      const res = await axios.post(`${API_BASE_URL}/api/auth/login`, {
-        email,
-        password,
-      });
-
-      localStorage.setItem('token', res.data.token);
-      dispatch(login());
-      toast.success(res.data.message);
+      const res = await dispatch(loginThunk({ email, password })).unwrap();
+      toast.success(res.message || 'Login successful');
       navigate('/');
     } catch (error) {
-      console.error('Login error:', error);
-      if (error.response) {
-        toast.error(error.response.data.error || 'Invalid credentials');
-      } else {
-        toast.error('Login failed');
-      }
+      toast.error(error);
     }
   };
 

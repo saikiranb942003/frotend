@@ -1,20 +1,8 @@
-import {configureStore} from '@reduxjs/toolkit'; 
-import authReducer from './auth/auth.slice';
+import { configureStore } from '@reduxjs/toolkit';
+import authReducer from './auth/auth.thunk';
 
 export const store = configureStore({
-    reducer: {
-        auth: authReducer,
-    }
+  reducer: {
+    auth: authReducer,
+  },
 });
-
-/* 
-// redux store 
--> configureStore() : creates a redux store with default setup 
--> 
-
-
-
-
-*/
-
-
