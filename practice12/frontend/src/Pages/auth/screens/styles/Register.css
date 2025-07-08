@@ -1,0 +1,6 @@
+.phone-input:not(.country-selected) .flag {
+  background-image: url('/icons/globe.svg') !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+}
