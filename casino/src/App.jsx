@@ -1,19 +1,44 @@
 import Header from './Header';
 import Sidebar from './Sidebar';
 import Footer from './Footer';
+import Frame1 from './components/Frame1';
+import Frame2 from './components/Frame2';
+import { Box } from '@mui/material';
+import CustomTextInput from './components/common/CustomTextInput';  
+import search from './assets/search.svg'; 
+import Frame4 from './components/Frame4'; 
+import { MainContainer } from './App.styles';
+import Frame3 from './components/Frame3';
 
 function App() {
+
+
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', height: '100vh', background: '#22232B', width: '100vw' }}>
-      <Header />
-      <div style={{ display: 'flex', flexDirection: 'row', flex: 1, minHeight: 0 }}>
-        <Sidebar />
-        <main style={{ flex: 1, padding: 24, overflow: 'auto' }}>
-          <h1>Welcome to casino</h1>
-        </main>
-      </div>
-      <Footer />
-    </div>
+    <>
+      <Box >
+        <Header />
+      </Box>
+
+      <Box sx={{display: 'flex', width: '600px'}}>
+        <Box sx={{ display: 'flex', flex: 1, }}>
+          <Sidebar />
+        </Box>
+
+        <MainContainer>
+          <Frame1 />
+          <Frame2 /> 
+          <CustomTextInput icon={search} sx={{height: 'auto', width: '1300px'}} />   
+          <Frame3 /> 
+          <Frame4 /> 
+        </MainContainer> 
+
+      </Box>
+
+      <Box>
+        <Footer />
+      </Box>
+
+    </>
   );
 }
 
