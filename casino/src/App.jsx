@@ -9,6 +9,10 @@ import search from './assets/search.svg';
 import Frame4 from './components/Frame4'; 
 import { MainContainer } from './App.styles';
 import Frame3 from './components/Frame3';
+import Frame5 from './components/Frame5';
+import Frame6 from './components/Frame6';
+import Frame7 from './components/Frame7';
+import Frame8 from './components/Frame8';
 
 function App() {
 
@@ -29,7 +33,13 @@ function App() {
           <Frame2 /> 
           <CustomTextInput icon={search} sx={{height: 'auto', width: '1300px'}} />   
           <Frame3 /> 
-          <Frame4 /> 
+          <Frame4 />  
+          <Frame5 />  
+          <Frame6 />  
+          <Frame7 /> 
+          <Frame5 /> 
+          <Frame8 /> 
+
         </MainContainer> 
 
       </Box>
