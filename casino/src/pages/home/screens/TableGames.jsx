@@ -8,5 +8,5 @@ import mega from "../../../assets/mega.svg";
 
 export default function TableGames() {
   const images = [crazy, funky, power, deal, mega, funky, power];
-  return <GamesPanel title="Table Games" icon={tablegames} images={images} />;
+  return <GamesPanel title="Table Games" icon={tablegames} array={images} />;
 }

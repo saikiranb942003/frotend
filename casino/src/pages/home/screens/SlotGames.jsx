@@ -7,5 +7,5 @@ import hwild from "../../../assets/hwild.svg";
 
 export default function SlotGames() {
   const images = [gatesof, sugar, cash, hwild, gatesof, sugar, cash];
-  return <GamesPanel title="Slots" icon={seven} images={images} />;
+  return <GamesPanel title="Slots" icon={seven} array={images} />;
 }

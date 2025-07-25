@@ -11,7 +11,7 @@ export default function Header() {
   return (
    
         <Box sx={{display:"flex", justifyContent:'space-between', alignItems:"center",width:"100%",height:"70px",borderBottom:"1px solid black",flexShrink:'inherit', background: ' #1F2330'}}>
-          <Box sx={{  display: 'flex', alignItems: 'center',  width: '136px', height: '38px' }}>
+          <Box sx={{  display: 'flex', alignItems: 'center',  height: '38px' }}>
             <img src={logo} alt="logo" style={{ width: 24, height: 24 }} />
             <Typography variant="h5" color="white" fontWeight="bold">
               jeetabet
@@ -24,7 +24,7 @@ export default function Header() {
           </Box>
 
           <Box sx={{ display: 'flex', alignItems: 'center', gap: '14px'}}>
-            <img src={Frame1} alt="logo" style={{ width: 176, height: 48 }} />
+            <img src={Frame1} alt="logo" style={{ maxWidth: 176, height: 48 }} />
             <img src={frame3} alt="logo" style={{ width: 150, height: 48 }} />
           </Box>
         </Box>

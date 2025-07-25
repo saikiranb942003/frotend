@@ -63,6 +63,11 @@ export const TableCellText = styled(Typography) ({
     fontWeight: 500, 
     fontSize: '14px',  
     color: 'white',  
+}) 
+
+export const ViewBox = styled(Box) ({
+    width: 'auto', 
+    
 })
 
 

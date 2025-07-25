@@ -10,7 +10,7 @@ import tiger from '../../../assets/tiger.svg';
 import ArrowBackIosNewIcon from "@mui/icons-material/ArrowBackIosNew";
 import ArrowForwardIosIcon from "@mui/icons-material/ArrowForwardIos"; 
 import { IconButton } from '@mui/material';
-import { HeaderName, SlotsPanelHeader } from "../../../components/common/styles/GamesPanel.styles";
+import { HeaderText, SlotsPanelHeader } from "../../../components/common/styles/GamesPanel.styles";
 
 
 export default function Providers() {
@@ -18,10 +18,10 @@ export default function Providers() {
     return (
         <Provider>
             <SlotsPanelHeader>
-                <HeaderName>
+                <HeaderText>
                     <img src={provider} alt='image' height={20} width={20} />
                     <Heading>Providers</Heading>
-                </HeaderName>
+                </HeaderText>
                 <Box>
                     <View>View All</View>
                 </Box>

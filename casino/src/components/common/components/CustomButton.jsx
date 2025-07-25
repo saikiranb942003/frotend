@@ -14,9 +14,7 @@ export default function CustomButton({ children = "Click Me" }) {
         borderRadius: '4px', 
         color: 'black', 
         textTransform: 'none',
-
         backgroundColor: '#FDB614',
-        
       }}
     >
       {children}

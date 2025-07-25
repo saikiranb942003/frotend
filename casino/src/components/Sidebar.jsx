@@ -13,6 +13,7 @@ import plinko from '../assets/plinko.svg';
 import bitcoin from '../assets/bitcoin.svg';
 import search from '../assets/search.svg'; 
 import SearchTextInput from './common/components/SearchTextInput';
+import {  BitcoinBox, BitcoinPercentageDecrease, BitcoinText, BitcoinTextBox, BitcoinValue, ListContainer, SidebarMainContainer } from './common/styles/Sidebar.styles';
 
 const menuItems = [
   { text: 'Home', icon: home },
@@ -36,53 +37,37 @@ const menuItems = [
 
 export default function Sidebar() {
   return (
-    <Box
-      sx={{
-        width: "250px",
-        bgcolor: ' #1F2330',
-        color: 'white',
-        display: 'flex',
-        flexDirection: 'column',
-        borderRight: '1px solid black',
-         height:'calc(100vh - 70px)',
-         overflowY:"scroll"
-
-      }}
-    >
-
+    
+    <SidebarMainContainer > 
 
       <Box sx={{ p: 2, flexShrink: 0 }}>
-        <Box sx={{ display: 'flex', gap: '8px' }}>
+        <BitcoinBox >
           <img src={bitcoin} alt='bitcoin'  ></img>
 
-          <Box sx={{ gap: '8px', width: '164px', height: '21px' }}>
-            <Typography variant="caption" color="gray" sx={{ color: '#FFFFFF', fontSize: '14px', fontWeight: '600', lineHeight: '150%', width: '164px', height: '21px' }}>
+          <BitcoinTextBox>
+            <BitcoinText variant="caption" color="gray" >
               Bitcoin
-            </Typography> <br></br>
+            </BitcoinText> 
          
             <Box sx={{display: 'flex', justifyContent: 'space-between'}}>
-              <Typography variant="caption" color="gray" sx={{ color: '#FFFFFF', fontSize: '14px', fontWeight: '400', lineHeight: '150%', width: '53px', height: '21px' }}>
+              <BitcoinValue variant="caption" color="gray" >
                 $0.1000
-              </Typography>
-              <Typography variant="caption" color="gray" sx={{ color: ' #D32C46', fontSize: '14px', fontWeight: '400', lineHeight: '150%', width: '107px', height: '21px', paddingLeft: '6px' }}>
+              </BitcoinValue>
+              <BitcoinPercentageDecrease variant="caption" color="gray" >
                 -1.23%
-              </Typography>
+              </BitcoinPercentageDecrease>
             </Box>
-          </Box>
-        </Box>
+          </BitcoinTextBox>
+        </BitcoinBox>
 
       </Box>
 
       <Box sx={{display: 'flex'}}>
         <Divider sx={{ bgcolor: 'rgba(255,255,255,0.1)',  }} />
           <SearchTextInput icon={search} />
-      
       </Box>  
 
-      <Box sx={{
-        flex: 1, overflowY: 'auto', '&::-webkit-scrollbar': { width: 0, height: 0 },
-        scrollbarWidth: 'none',
-      }} >
+      <ListContainer>
         <List>
           {menuItems.map(({ text, icon }) => (
             <ListItem button key={text} sx={{ px: 2 }}>
@@ -98,8 +83,8 @@ export default function Sidebar() {
             </ListItem>
           ))}
         </List>
-      </Box>
+      </ListContainer>
 
-    </Box>
+    </SidebarMainContainer>
   );
 }

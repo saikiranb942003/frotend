@@ -7,5 +7,5 @@ import aviator from "../../../assets/aviator.svg";
 
 export default function LiveGames() {
   const images = [poker, mini, craps, aviator, poker, mini, craps];
-  return <GamesPanel title="Live Games" icon={livecasino} images={images} />;
+  return <GamesPanel title="Live Games" icon={livecasino} array={images} />;
 }

@@ -2,22 +2,25 @@ import { Box, styled } from "@mui/material"
 
 export const HomeContainer = styled(Box)({
 //    margin:"20px 60px",
-//     flexGrow: 1,
-//     height: 'calc(100vh - 70px)',
-//     overflowY: "auto",
-//     scrollbarWidth: 'none',        
-//     msOverflowStyle: 'none',     
-//     '&::-webkit-scrollbar': {     
-//         display: 'none',
-//     }, 
 
      margin: '20px auto', 
-     padding: '0 66px', 
+     padding: '0 16px', 
+     maxWidth: '100%', 
+     flexGrow: 1,  
+     overflowX: 'hidden', 
+     overflowY: 'hidden',    
+      height: 'calc(100vh - 70px)',
+    overflowY: "auto",
+    scrollbarWidth: 'none',        
+    msOverflowStyle: 'none',     
+    '&::-webkit-scrollbar': {     
+        display: 'none',
+    }, 
 
 }) 
 
 export const MainContainer = styled(Box) ({ 
-    overflowY: "auto",
+    overflowY: "hidden",
     scrollbarWidth: 'none',        
     msOverflowStyle: 'none',     
     '&::-webkit-scrollbar': {     

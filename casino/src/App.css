@@ -45,5 +45,18 @@
 
 background: var(--Mono-Primary, #FDB614);  
 
-*/
+*/ 
+
+ /* <FooterTextBox >
+       {
+        footerTextArray.map((data,index) => (
+          <FooterText key={index} variant={data.variant} display='block' sx={{fontWeight: data.bold ? 'bold' : 'normal'}}  >
+                 {data.text}
+          </FooterText>
+        ))
+       }
+        <Typography variant="caption" display="block">
+          Support: <Link href="#">support@JeetaBet.com</Link> | Partners: <Link href="#">partners@JeetaBet.com</Link> | Media: <Link href="#">media@JeetaBet.com</Link>
+        </Typography>
+      </FooterTextBox> */
 

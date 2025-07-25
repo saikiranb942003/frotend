@@ -36,7 +36,7 @@ export default function BetsTable() {
         </TableHead>
         <TableBody>
           {rows.map((row, i) => (
-            <TableRow key={i} sx={{ '& td, & th': { borderBottom: 'none', backgroundColor: i % 2 === 0 ? 'var(--Mono-Primary-95, #1F2330)' : 'transparent' } }}>
+            <TableRow key={i} sx={{ '& td, & th': { borderBottom: 'none', backgroundColor: i % 2 === 0 ? ' #1F2330' : 'transparent' } }}>
               <BodyTableCell>
                 <TableCellContainer>
                   <img src={buzzing} alt="game" style={{ paddingRight: '8px' }} />

@@ -7,5 +7,5 @@ import aviator from "../../../assets/aviator.svg";
 
 export default function Jeetabet() {
   const images = [poker, mini, craps, aviator, poker, mini, craps];
-  return <GamesPanel title="Jeetabet Originals" icon={seven} images={images} />;
+  return <GamesPanel title="Jeetabet Originals" icon={seven} array={images} />;
 }

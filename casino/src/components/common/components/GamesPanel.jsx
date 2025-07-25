@@ -5,61 +5,50 @@ import ArrowForwardIosIcon from "@mui/icons-material/ArrowForwardIos";
 import {
     Heading,
     View,
-    GameCards,
-    HeaderName,
     SlotsPanel,
     SlotsPanelFooter,
     FooterText,
     SlotsPanelHeader,
+    HeaderText,
+    ArrowButton,
+    BackArrowButton,
+    ForewardArrowButton,
+    GameCardBox,
 } from "../styles/GamesPanel.styles";
 
 import green from "../../../assets/green.svg";
+import { ViewBox } from "../styles/BetsTable.styles";
+import GameCards from "./GameCards";
 
-export default function GamesPanel({ title, icon, images }) {
+export default function GamesPanel({ title, icon, array }) {
     return (
         <SlotsPanel>
             <SlotsPanelHeader>
-                <HeaderName>
+                <HeaderText>
                     <img src={icon} alt="heading-icon" height={20} width={20} />
                     <Heading>{title}</Heading>
-                </HeaderName>
+                </HeaderText>
 
-                <Box>
+                <ViewBox>
                     <View>View All</View>
-                </Box>
+                </ViewBox>
 
-                <Box
-                    sx={{
-                        border: "1px solid var(--Mono-Primary-90, rgba(51, 55, 68, 1))",
-                        borderRadius: "32px",
-                    }}
-                >
-                    <IconButton
-                        size="small"
-                        sx={{ color: "rgba(255, 255, 255, 1))" }}
-                        disabled
-                    >
+                <ArrowButton >
+                    <BackArrowButton size="small">
                         <ArrowBackIosNewIcon fontSize="inherit" />
-                    </IconButton>
-                    <IconButton size="small" sx={{ color: "#fff" }}>
+                    </BackArrowButton>
+                    <ForewardArrowButton size="small" >
                         <ArrowForwardIosIcon fontSize="inherit" />
-                    </IconButton>
-                </Box>
+                    </ForewardArrowButton>
+                </ArrowButton>
             </SlotsPanelHeader>
 
-            <GameCards>
-                {images.map((img, index) => (
-                    <img src={img} key={index} alt={`game - ${index + 1}`} />
+            <GameCardBox>
+                {array?.map((data, index) => (
+                    <GameCards data={data} index={index}/>
                 ))}
-            </GameCards>
+            </GameCardBox>
 
-
-            {/* <Box>
-
-                {Array.map(data => {
-                    return <GameCards></GameCards>
-                })}
-            </Box> */}
             <SlotsPanelFooter>
                 <img src={green} alt="green" height={16} width={16} />
                 <FooterText>304 Playing</FooterText>
