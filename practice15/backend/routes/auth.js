@@ -55,6 +55,12 @@ router.post('/login', async (req, res) => {
   }
 });  
 
+router.post("/upload", upload.single("file"), (req, res) => {
+  res.json({
+    fileUrl: `/uploads/${req.file.filename}`,
+  });
+});
+
 router.put('/me', authenticate, upload.single('profilePic'), async (req, res) => {
   try {
     const user = await User.findByPk(req.user.userId);
